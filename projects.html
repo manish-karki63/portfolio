@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Manish Karki’s four academic projects through interactive charts, data sources, and project methods.">
+  <title>Academic Projects | Manish Karki</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/projects.css">
+  <script src="assets/js/projects.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">MK</span> Manish Karki</a>
+      <nav aria-label="Main navigation"><a href="index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="projects-intro">
+      <h1>Academic projects</h1>
+    </header>
+    <nav class="project-nav" aria-label="Project navigation">
+      <a class="button primary home-link" href="index.html"><span class="back-arrow" aria-hidden="true"></span><span>Back to home</span></a>
+      <a class="button secondary" href="#financial-security">Financial security</a>
+      <a class="button secondary" href="#toronto-crime">Toronto crime</a>
+      <a class="button secondary" href="#ecommerce">E-commerce</a>
+      <a class="button secondary" href="#job-gap">Unemployment &amp; job gaps</a>
+    </nav>
+
+    <section class="case-study" id="financial-security" aria-labelledby="financial-title">
+      <p class="eyebrow">Capstone · <time datetime="2026-09">September 2026</time></p>
+      <h2 id="financial-title">Predicting Financial Security Segments Among Canadian Families</h2>
+      <div class="case-body">
+        <div class="case-copy">
+          <h3>Project approach</h3>
+          <p>I led the capstone team’s planning and task assignments. We used Statistics Canada’s 2023 Survey of Financial Security to identify groups of families with similar financial circumstances and predict which families faced elevated risk of financial insecurity.</p>
+          <ol class="case-steps">
+            <li><strong>Segment families.</strong> Cluster survey responses using assets, debt, income, housing tenure, pension ownership, and financial attitudes.</li>
+            <li><strong>Compare classifiers.</strong> Evaluate logistic regression and ensemble methods for predicting financial insecurity.</li>
+            <li><strong>Evaluate fairness.</strong> Examine model performance across visible-minority groups and test hypotheses about homeownership and employer-sponsored pensions.</li>
+          </ol>
+        </div>
+        <figure class="chart" data-chart="bars" data-format="currency">
+          <figcaption><h3>Median net worth by age</h3><p>Public survey estimates by age of the main income earner, in 2023 Canadian dollars.</p></figcaption>
+          <div class="chart-interactive" hidden>
+            <label for="net-worth-series">Survey year <select id="net-worth-series"></select></label>
+            <div class="bar-chart" aria-hidden="true"></div>
+            <p class="chart-readout" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <details open>
+            <summary>View chart data</summary>
+            <div class="chart-table" role="region" aria-label="Median net worth table" tabindex="0">
+              <table>
+                <caption>Median net worth in 2023 Canadian dollars</caption>
+                <thead><tr><th scope="col">Age group</th><th scope="col" data-max="900000" data-default>2023</th><th scope="col" data-max="900000">2019</th><th scope="col" data-max="900000">2016</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Under 35</th><td>159,100</td><td>56,400</td><td>43,000</td></tr>
+                  <tr><th scope="row">35–44</th><td>409,300</td><td>270,800</td><td>268,600</td></tr>
+                  <tr><th scope="row">45–54</th><td>675,800</td><td>602,000</td><td>528,700</td></tr>
+                  <tr><th scope="row">55–64</th><td>873,400</td><td>797,000</td><td>819,200</td></tr>
+                  <tr><th scope="row">65 and older</th><td>738,900</td><td>627,500</td><td>632,600</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-source"><a href="https://www150.statcan.gc.ca/n1/daily-quotidien/241029/t001a-eng.htm">Statistics Canada, Survey of Financial Security, Table 1</a></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-study" id="toronto-crime" aria-labelledby="crime-title">
+      <p class="eyebrow">Group project · <time datetime="2026-06">June 2026</time></p>
+      <h2 id="crime-title">Toronto Crime Indicators Analytics Tool</h2>
+      <div class="case-body">
+        <div class="case-copy">
+          <h3>Project approach</h3>
+          <p>I built a modular Python data pipeline and an interactive Streamlit dashboard to find hotspots and explore patterns by neighbourhood and time. I coordinated weekly meetings and task assignments, and the team used test-driven development under an Agile workflow to validate the pipeline.</p>
+          <dl class="case-stats">
+            <div><dt>Crime records processed</dt><dd>300,000+</dd></div>
+            <div><dt>Automated tests</dt><dd>80+</dd></div>
+          </dl>
+        </div>
+        <figure class="chart" data-chart="line" data-format="count">
+          <figcaption><h3>Reported occurrences in Toronto</h3><p>Citywide counts published by Toronto Police Service. Each indicator has its own vertical scale.</p></figcaption>
+          <div class="chart-interactive" hidden>
+            <label for="crime-series">Indicator <select id="crime-series"></select></label>
+            <div class="line-chart"><canvas aria-hidden="true"></canvas></div>
+            <p class="chart-readout" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <details open>
+            <summary>View chart data</summary>
+            <div class="chart-table" role="region" aria-label="Toronto reported occurrences table" tabindex="0">
+              <table>
+                <caption>Citywide reported occurrences</caption>
+                <thead><tr><th scope="col">Year</th><th scope="col" data-max="100000" data-default>Community safety</th><th scope="col" data-max="12000">Auto theft</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2018</th><td>75,227</td><td>4,477</td></tr>
+                  <tr><th scope="row">2019</th><td>80,672</td><td>4,888</td></tr>
+                  <tr><th scope="row">2020</th><td>73,220</td><td>5,283</td></tr>
+                  <tr><th scope="row">2021</th><td>71,834</td><td>6,021</td></tr>
+                  <tr><th scope="row">2022</th><td>78,697</td><td>8,831</td></tr>
+                  <tr><th scope="row">2023</th><td>89,987</td><td>11,134</td></tr>
+                  <tr><th scope="row">2024</th><td>89,354</td><td>8,499</td></tr>
+                  <tr><th scope="row">2025</th><td>82,150</td><td>6,345</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-source"><a href="https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261624.pdf#page=9">Toronto Police Service, 2026 Budget Presentation, slide 9</a></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-study" id="ecommerce" aria-labelledby="ecommerce-title">
+      <p class="eyebrow">Group project · <time datetime="2026-06">June 2026</time></p>
+      <h2 id="ecommerce-title">E-Commerce Customer Sentiment, Recommendation &amp; Graph Mining</h2>
+      <div class="case-body">
+        <div class="case-copy">
+          <h3>Project approach</h3>
+          <p>I coordinated task assignments as the team analyzed more than 100,000 Olist orders in Databricks. We built a recommendation engine using alternating least squares (ALS) collaborative filtering, analyzed a bipartite network, and measured how delivery times varied by customer sentiment.</p>
+          <dl class="case-stats">
+            <div><dt>Delivery-time gap by sentiment</dt><dd>6.8 days</dd></div>
+            <div><dt>Recommendation error (RMSE)</dt><dd>0.8840</dd></div>
+            <div><dt>Network edges</dt><dd>102,425</dd></div>
+          </dl>
+        </div>
+        <figure class="chart" data-chart="bars" data-format="count">
+          <figcaption><h3>Olist customer ratings</h3><p>Distribution of 99,224 review records in the public dataset.</p></figcaption>
+          <div class="chart-interactive" hidden>
+            <label for="review-series">Show <select id="review-series"></select></label>
+            <div class="bar-chart" aria-hidden="true"></div>
+            <p class="chart-readout" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <details open>
+            <summary>View chart data</summary>
+            <div class="chart-table" role="region" aria-label="Olist customer ratings table" tabindex="0">
+              <table>
+                <caption>Count and percentage of reviews by rating</caption>
+                <thead><tr><th scope="col">Rating</th><th scope="col" data-max="100" data-format="share" data-default>Share of reviews</th><th scope="col" data-max="100000">Review count</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">1 star</th><td>11.51</td><td>11,424</td></tr>
+                  <tr><th scope="row">2 stars</th><td>3.18</td><td>3,151</td></tr>
+                  <tr><th scope="row">3 stars</th><td>8.24</td><td>8,179</td></tr>
+                  <tr><th scope="row">4 stars</th><td>19.29</td><td>19,142</td></tr>
+                  <tr><th scope="row">5 stars</th><td>57.78</td><td>57,328</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-source"><a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist, Brazilian E-Commerce Public Dataset</a> · <a href="https://github.com/RohanMishra47/olist-ecommerce-analytics/blob/main/FINDINGS.md#score-distribution">Published counts by rating</a></p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="case-study" id="job-gap" aria-labelledby="job-title">
+      <p class="eyebrow">Group project · <time datetime="2025-06">June 2025</time></p>
+      <h2 id="job-title">Unemployment &amp; Job Gap Analysis Database System</h2>
+      <div class="case-body">
+        <div class="case-copy">
+          <h3>Project approach</h3>
+          <p>I designed an 11-table normalized SQL schema and coordinated the team’s planning. The database covers job seekers, employers, skills, training programs, applications, and interviews, with JSON and XML support for semi-structured records.</p>
+          <h3>Questions the database supports</h3>
+          <ul class="case-steps">
+            <li>Which skills do employers request that applicants lack?</li>
+            <li>Where do applications tend to be rejected?</li>
+            <li>How do hiring outcomes vary with training participation?</li>
+          </ul>
+        </div>
+        <figure class="chart" data-chart="line" data-format="rate">
+          <figcaption><h3>Ontario unemployment by age</h3><p>Annual Labour Force Survey rates. The vertical scale stays fixed across age groups.</p></figcaption>
+          <div class="chart-interactive" hidden>
+            <label for="unemployment-series">Age group <select id="unemployment-series"></select></label>
+            <div class="line-chart"><canvas aria-hidden="true"></canvas></div>
+            <p class="chart-readout" aria-live="polite" aria-atomic="true"></p>
+          </div>
+          <details open>
+            <summary>View chart data</summary>
+            <div class="chart-table" role="region" aria-label="Ontario unemployment rates table" tabindex="0">
+              <table>
+                <caption>Annual unemployment rate (%)</caption>
+                <thead><tr><th scope="col">Year</th><th scope="col" data-max="20" data-default>15–24</th><th scope="col" data-max="20">25–54</th><th scope="col" data-max="20">55 and older</th><th scope="col" data-max="20">All ages 15+</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2022</th><td>11.4</td><td>4.6</td><td>4.6</td><td>5.6</td></tr>
+                  <tr><th scope="row">2023</th><td>12.5</td><td>4.7</td><td>4.1</td><td>5.6</td></tr>
+                  <tr><th scope="row">2024</th><td>15.7</td><td>5.8</td><td>4.7</td><td>7.0</td></tr>
+                  <tr><th scope="row">2025</th><td>16.0</td><td>6.7</td><td>5.2</td><td>7.7</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p class="chart-source">Financial Accountability Office of Ontario, Labour Market reports <a href="https://fao-on.org/en/report/labour-market-2025/">2024</a> and <a href="https://fao-on.org/en/report/labour-market-2026/">2025</a>, Table 1.</p>
+        </figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

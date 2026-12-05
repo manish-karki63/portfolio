@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive analysis of public transit commuting in Toronto, Montréal, and Vancouver using Statistics Canada data.">
+  <title>Public Transit Commuting | Manish Karki</title>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/transit.css">
+  <script src="assets/js/transit.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="mark" aria-hidden="true">MK</span> Manish Karki</a>
+      <nav aria-label="Main navigation"><a href="index.html#projects">Projects</a><a href="index.html#contact">Contact</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <header class="study-intro">
+      <p class="eyebrow">Portfolio work sample · Statistics Canada</p>
+      <h1>How public transit commuting changed</h1>
+      <p class="lede">Toronto, Montréal and Vancouver all ended May 2025 above their May 2021 public transit shares. Toronto saw the largest increase of the three, while Vancouver’s gains were concentrated earlier in the period.</p>
+    </header>
+
+    <section class="study-panel" aria-labelledby="chart-title">
+      <h2 id="chart-title">Public transit as the main commute mode</h2>
+      <p>Percentage of commuters in each metropolitan area, measured in May.</p>
+      <div id="explorer" hidden>
+        <label class="year-control" for="year">Compare a year <select id="year"></select></label>
+        <div class="chart-frame"><canvas id="trend" aria-hidden="true"></canvas></div>
+        <p class="series" id="series" aria-live="polite" aria-atomic="true"></p>
+      </div>
+      <details id="observations" open>
+        <summary>View data table</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Commute data table">
+          <table id="transit-data">
+            <caption>Share of commuters mainly using public transit (%)</caption>
+            <thead><tr><th scope="col">Metro area</th><th scope="col">2021</th><th scope="col">2022</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Toronto</th><td>15.7</td><td>17.7</td><td>20.6</td><td>22.7</td><td>24.7</td></tr>
+              <tr><th scope="row">Montréal</th><td>15.4</td><td>16.8</td><td>16.4</td><td>21.3</td><td>21.4</td></tr>
+              <tr><th scope="row">Vancouver</th><td>15.1</td><td>16.3</td><td>22.5</td><td>20.5</td><td>21.5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="section study-findings" aria-labelledby="findings-title">
+      <div>
+        <h2 id="findings-title">What changed?</h2>
+        <p>Toronto’s transit share rose in each year shown, from 15.7% to 24.7%. Vancouver was the highest of the three in May 2023 (22.5%), then ended May 2025 a point below its own peak.</p>
+        <p>The different paths make a case for monitoring each metro independently. To assess service demand, pair commute shares with passenger counts and service levels.</p>
+      </div>
+      <figure class="change">
+        <figcaption><strong>Change from May 2021 to May 2025</strong><span>Percentage points · bars start at zero</span></figcaption>
+        <ul>
+          <li style="--width:90%"><span>Toronto</span><strong>+9.0</strong></li>
+          <li style="--width:64%"><span>Vancouver</span><strong>+6.4</strong></li>
+          <li style="--width:60%"><span>Montréal</span><strong>+6.0</strong></li>
+        </ul>
+      </figure>
+    </section>
+
+    <section class="section methodology" aria-labelledby="method-title">
+      <h2 id="method-title">Data &amp; method</h2>
+      <p>The sample uses the published public transit percentages for three census metropolitan areas. The change is the May 2025 share minus the May 2021 share, in percentage points. The five observations are May snapshots of commuting to work. They describe reported commute mode and cannot explain what caused the changes.</p>
+      <p>Statistics Canada uses the Census of Population for May 2021 and Labour Force Survey sources for May 2022–2025. The table covers commuters aged 15–69 living in the provinces, excluding full-time members of the armed forces and people living on reserves.</p>
+      <div class="actions">
+        <a class="button secondary" href="https://www150.statcan.gc.ca/n1/daily-quotidien/250826/t002a-eng.htm">Statistics Canada table</a>
+        <a class="button secondary" href="transit.csv" download>Download CSV</a>
+        <a class="button secondary" href="transit.py" download>Download Python analysis</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="index.html#projects">Back to projects</a></footer>
+</body>
+</html>
